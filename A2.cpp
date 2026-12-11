@@ -96,7 +96,7 @@ string getStudentFullName(struct students *studentSelect, int i) {
 
 void detailsClassPrint(struct students *studentSelect, int i) {
 
-    cout << studentSelect[i].class_room << "found";
+    cout << studentSelect[i].class_room << " found";
 }
 
 int main() {
@@ -127,6 +127,41 @@ int main() {
 
                 studentSelect[i].class_room += studentSelect[i].year;
                 studentSelect[i].class_room += studentSelect[i].section;
+
+            // Create an array "classroom" of students from the same class
+
+            // APPROACH:
+            // 1. Get a valid classroom
+            // 2. Research system to see if the clasroom already exists (is registered in the array):
+            //     - Search for classIndex
+            // 3. If so: register the student inside the classroom array
+            // 4. If not: create classroom in the array, then register the student inside the classroom array
+            // Final extra step: Order student in alphabetical order (surname, name)
+
+                int classIndex;
+                
+                string classroom[classIndex][i]; // MAXIMUM OF 10 CLASSROOMS AVAILABLE
+
+                bool classFound = false;
+
+                for (classIndex = 0; classIndex <= 10; ++classIndex) { // RESEARCH SYSTEM
+                
+                    if (studentSelect[i].class_room == classroom[classIndex][ignore]) { // < this gotta be wtv!!
+
+                        classroom[classIndex][i] = studentSelect[i].class_room;
+
+                        classFound = true;
+
+                        // debug starts
+                        detailsClassPrint(studentSelect, i);
+                        cout << classroom[classIndex];
+
+                    } else {
+
+                        cout << "girl u messed up";
+
+                    }
+                }
 
                 cout << "\nSTUDENT '" << getStudentFullName(studentSelect, i) << "' HAS BEEN REGISTERED SUCCESSFULLY.\n";
 
